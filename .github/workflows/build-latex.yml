@@ -25,6 +25,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Replace author name if secret is set
+        if: ${{ secrets.AUTHOR_NAME != '' }}
+        env:
+          AUTHOR_NAME: ${{ secrets.AUTHOR_NAME }}
+        run: |
+          python3 -c '
+          import os, pathlib, re
+          p = pathlib.Path(os.environ["TEX_ROOT_FILE"])
+          text = p.read_text(encoding="utf-8")
+          text = re.sub(r"\\author\{\\Large\s*[^}]*\}", lambda _: f"\\author{{\\Large {os.environ[\"AUTHOR_NAME\"]}}}", text, count=1)
+          p.write_text(text, encoding="utf-8")
+          '
+
       - name: Install and cache APT packages
         uses: awalsh128/cache-apt-pkgs-action@v1
         with:
