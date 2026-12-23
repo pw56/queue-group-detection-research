@@ -2,8 +2,7 @@
 
 \subsection{手法の概要}
 従来の人物検出モデルの検出漏れや多重検出といった課題を解消するため、アプローチ10では既存の推論パイプラインの基本構造を維持しつつ、人物検出モデルを ONNX Runtime Web 上で動作する YOLOv12 Nano へと変更した。
-MediaPipeとは異なり ONNX Runtime Web は DOM に依存しないため、人物検出処理自体を完全に Web Worker（\texttt{peopleDetectionWorker.ts}）へと移行させた。
-これに伴い、\texttt{workerManager.ts} が人物検出 Worker も一元管理する構造に再構成し、従来のポーズ検出 Worker における \texttt{PROCESS\_CANDIDATE} メッセージ仕様は廃止した。
+MediaPipeとは異なり ONNX Runtime Web は DOM に依存しないため、人物検出処理自体を Web Worker へと移行させた。
 
 \subsection{実験結果およびアプローチ09との比較・課題}
 
