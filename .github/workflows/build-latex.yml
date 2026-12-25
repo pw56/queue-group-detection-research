@@ -35,8 +35,26 @@ jobs:
           p = pathlib.Path(os.environ["TEX_ROOT_FILE"])
           author = os.environ["AUTHOR_NAME"]
           text = p.read_text(encoding="utf-8")
-          text = re.sub(r"\\author\{\\Large\s*[^}]*\}", lambda _: f"\\author{{\\Large {author}}}", text, count=1)
-          p.write_text(text, encoding="utf-8")
+          
+          target = r"\author{"
+          idx = text.find(target)
+          if idx != -1:
+              depth = 0
+              end_idx = -1
+              for i in range(idx + len(target) - 1, len(text)):
+                  if text[i] == "{":
+                      depth += 1
+                  elif text[i] == "}":
+                      depth -= 1
+                      if depth == 0:
+                          end_idx = i
+                          break
+              if end_idx != -1:
+                  inner = text[idx + len(target):end_idx]
+                  # 先頭に並ぶコマンド（\Large や \bfseries 等）と空白を維持し、後ろの文字列だけ置換
+                  new_inner = re.sub(r'^((?:\\[a-zA-Z]+\*?(?:\[[^\]]*\])?\s*)*).*$', lambda m: f"{m.group(1)}{author}", inner, flags=re.DOTALL)
+                  text = text[:idx + len(target)] + new_inner + text[end_idx:]
+                  p.write_text(text, encoding="utf-8")
           EOF
           fi
 
