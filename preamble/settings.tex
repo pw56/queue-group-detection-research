@@ -43,8 +43,62 @@
 \usepackage{luacode}
 \input{preamble/json_len.tex}
 
-% 余白設定
-\geometry{top=25mm, bottom=25mm, left=20mm, right=20mm}
+% ==========================================
+% タイポグラフィ・書体・文字組み設定
+% ==========================================
+
+% 1. フォント設定（欧文Times系 + 和文原ノ味フォント）
+\usepackage{fontspec}
+\usepackage{luatexja-fontspec}
+\usepackage{unicode-math}
+
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmathfont{TeX Gyre Termes Math}
+
+\setmainjfont{HaranoAjiMincho-Regular}[
+  BoldFont = HaranoAjiGothic-Bold
+]
+\setsansjfont{HaranoAjiGothic-Medium}[
+  BoldFont = HaranoAjiGothic-Bold
+]
+
+% 2. 和欧文間の空きと約物（句読点・括弧）の詰め調整
+\ltjsetparameter{
+  jacharrange={-2},       % 欧文と和文の境界の空きを最適化
+  kanjiskip=0pt plus 0.4pt minus 0.4pt, % 漢字間の伸縮を抑制して密度を均一化
+  xkanjiskip=0.25zw plus 0.15zw minus 0.06zw % 和欧文間のスペースを論文調に引き締める
+}
+
+% 3. 行間と1行の文字数（字詰め）の最適化
+\renewcommand{\baselinestretch}{0.95} % デフォルトより少し詰めて密度を高める
+\geometry{top=22mm, bottom=22mm, left=18mm, right=18mm} % 文字組みに合わせた余白
+
+% 4. 見出しのタイポグラフィ（ゴシック太字・サイズ抑制・ピリオド付与）
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\large\bfseries\sffamily}
+  {\thesection.}
+  {0.6em}
+  {}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\sffamily}
+  {\thesubsection}
+  {0.6em}
+  {}
+\titleformat{\subsubsection}
+  {\normalfont\small\bfseries\sffamily}
+  {\thesubsubsection}
+  {0.6em}
+  {}
+
+% 5. 図表キャプションのタイポグラフィ（ラベルをゴシック太字、説明文を明朝体に分離）
+\usepackage[
+  font=small,
+  labelfont={bf,sf},
+  textfont={rm},
+  labelsep=quad
+]{caption}
 
 % 正解のグループ数（Ground Truth）の定義
 \newcommand{\gtstandard}{8}
