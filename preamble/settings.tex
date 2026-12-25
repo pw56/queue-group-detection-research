@@ -71,28 +71,28 @@
 }
 
 % 3. 行間と1行の文字数（字詰め）の最適化
-\renewcommand{\baselinestretch}{0.95} % デフォルトより少し詰めて密度を高める
+\renewcommand{\baselinestretch}{0.92} % デフォルトより少し詰めて密度を高める
 \geometry{top=22mm, bottom=22mm, left=18mm, right=18mm} % 文字組みに合わせた余白
 
 % 4. 見出しのタイポグラフィ（ゴシック太字・サイズ抑制・ピリオド付与）
 \usepackage{titlesec}
 \titleformat{\section}
-  {\normalfont\large\bfseries\sffamily}
+  {\normalfont\normalsize\bfseries\sffamily}
   {\thesection.}
   {0.6em}
   {}
 \titleformat{\subsection}
-  {\normalfont\normalsize\bfseries\sffamily}
+  {\normalfont\small\bfseries\sffamily}
   {\thesubsection}
   {0.6em}
   {}
 \titleformat{\subsubsection}
-  {\normalfont\small\bfseries\sffamily}
+  {\normalfont\footnotesize\bfseries\sffamily}
   {\thesubsubsection}
   {0.6em}
   {}
 \titleformat{\paragraph}[runin]
-  {\normalfont\small\bfseries\sffamily}
+  {\normalfont\footnotesize\bfseries\sffamily}
   {}
   {0pt}
   {}
@@ -100,7 +100,7 @@
 
 % 5. 図表キャプションのタイポグラフィ（ラベルをゴシック太字、説明文を明朝体に分離）
 \usepackage[
-  font=small,
+  font=footnotesize,
   labelfont={bf,sf},
   textfont={rm},
   labelsep=quad
