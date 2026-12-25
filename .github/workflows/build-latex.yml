@@ -49,12 +49,12 @@ jobs:
       - name: Extract TeX packages
         id: tex-packages
         run: |
-          PKGS=$(grep -rohE '\\(usepackage|documentclass)(\[[^]]*\])?\{[^}]*\}' . --include="*.tex" \
+          PKGS=$(grep -rohE '\\(usepackage|documentclass)(\[[^]]*\])?\{[^}]*\}|\\set(main|sans|mono|math)font(\[[^]]*\])?\{[^}]*\}' . --include="*.tex" \
             | sed -E 's/.*\{([^}]*)\}/\1/' \
             | tr ',' '\n' \
             | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' \
-            | sed -E 's/^(bxjsarticle|bxjsbook|bxjsreport)$/bxjscls/; s/^tikz$/pgf/; s/^amssymb$/amsfonts/; s/^array$/tools/; s/^verbatim$/tools/; s/^calc$/tools/' \
-            | grep -vE '^(graphicx|amsmath|hyperref|xcolor|geometry|etoolbox|url)$' \
+            | sed -E 's/^(bxjsarticle|bxjsbook|bxjsreport)$/bxjscls/; s/^tikz$/pgf/; s/^amssymb$/amsfonts/; s/^array$/tools/; s/^verbatim$/tools/; s/^calc$/tools/; s/^TeX Gyre .* Math$/tex-gyre-math/; s/^TeX Gyre .*$/tex-gyre/' \
+            | grep -vE '^(graphicx|amsmath|hyperref|xcolor|geometry|etoolbox|url|luatexja-fontspec)$' \
             | sort -u)
           echo "packages<<EOF" >> $GITHUB_OUTPUT
           echo "$PKGS" >> $GITHUB_OUTPUT
