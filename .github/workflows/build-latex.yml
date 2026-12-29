@@ -21,6 +21,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    permissions:
+      actions: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -143,3 +146,10 @@ jobs:
           name: latex-pdf-document
           path: ${{ env.PDF_OUTPUT_FILE }}
           archive: false
+
+      - name: Cleanup old latex-aux caches
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh cache list --repo ${{ github.repository }} --key "latex-aux-" --json id,key --jq '.[1:][] | .id' | xargs -r -I {} gh cache delete {} --repo ${{ github.repository }}
