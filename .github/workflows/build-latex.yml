@@ -110,6 +110,7 @@ jobs:
             *.log
             *.out
             *.toc
+            /home/runner/texlive/texmf-var/luatex-cache
           key: latex-aux-${{ hashFiles('**/*.tex', '**/*.bib') }}
           restore-keys: |
             latex-aux-
