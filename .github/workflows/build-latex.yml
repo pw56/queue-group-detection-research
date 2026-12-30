@@ -70,7 +70,7 @@ jobs:
           fi
 
       - name: Install and cache APT packages
-        uses: awalsh128/cache-apt-pkgs-action@v1
+        uses: awalsh128/cache-apt-pkgs-action@v2
         with:
           packages: ghostscript poppler-data
           version: 1.0
