@@ -27,6 +27,8 @@ jobs:
 
       - name: Setup mermaid-cli
         uses: AnimMouse/setup-mermaid-cli@v1
+        with:
+          version: 11.4.2 # 12.x系でパッチエラーが出るためバージョンを固定
 
       - name: Compile Mermaid files
         run: |
