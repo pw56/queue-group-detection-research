@@ -1,0 +1,17 @@
+flowchart TD
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    subgraph MainThread [メインスレッド]
+        A[ROI空間制限] --> B[一次物体検出] --> C[画像切り出し]
+        E[座標逆変換 ➔ BBox再定義 ➔ IoU重複排除]
+        F[縦方向断片化BBoxの結合処理<br>X重複かつY連続領域の統合]:::added
+        G[グループ判定]
+        E --> F --> G
+    end
+
+    subgraph WorkerPool [Worker Pool: WebGPU / WebGL 16bit最適化 & テクスチャ即時破棄]
+        D[サイズ保証 ➔ 姿勢推定 ➔ 座標正規化]:::added
+    end
+
+    C -->|Transferable Objects| D
+    D --> E

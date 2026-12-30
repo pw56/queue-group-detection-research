@@ -1,0 +1,6 @@
+flowchart LR
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    A[カメラ映像入力] --> B[ROI空間制限処理<br>背景・周辺通路の除外]:::added
+    B --> C[物体検出<br>MediaPipe Object Detector]
+    C --> D[グループ判定<br>1人物 = 1グループ]
