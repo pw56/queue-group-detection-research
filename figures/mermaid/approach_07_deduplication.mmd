@@ -1,0 +1,18 @@
+flowchart TD
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    subgraph MainThread [メインスレッド]
+        A[ROI空間制限] --> B[一次物体検出] --> C[画像切り出し]
+        E[元画像座標系への逆変換]
+        F[BBox再定義<br>関節キーポイント上下左右+20%マージン]:::added
+        G[IoU重複排除<br>IoU > 0.4 で大きい方を保持]:::added
+        H[グループ判定]
+        E --> F --> G --> H
+    end
+
+    subgraph WorkerPool [Worker Pool: 4並列]
+        D[サイズ保証 ➔ 姿勢推定 ➔ 座標正規化]
+    end
+
+    C -->|Transferable Objects| D
+    D --> E

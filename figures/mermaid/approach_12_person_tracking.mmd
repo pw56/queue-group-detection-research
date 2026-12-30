@@ -1,0 +1,26 @@
+flowchart TD
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    subgraph MainThread [メインスレッド]
+        A[ROI空間制限]
+        C[座標逆変換 ➔ BBox再定義 ➔ IoU排除 ➔ 縦方向結合]
+        
+        subgraph TrackingPipeline [時空間トラッキングパイプライン]
+            D[カルマンフィルタ<br>位置・速度予測と追跡配列更新]:::added
+            E[HSV色特徴抽出 & 統合スコアマッチング<br>胴体・顔領域の動的比較]:::added
+            F[滞留判定フィルタ<br>滞在時間 & 移動速度閾値で通行人除外]:::added
+            D --> E --> F
+        end
+        
+        G[グループ判定パイプライン<br>列線PCA ➔ Union-Find ➔ 前後ベクトル交差結合]
+        
+        C --> D
+        F --> G
+    end
+
+    subgraph WorkerPool [Worker Pool]
+        B[YOLOv12 Nano ➔ 切り出し・サイズ保証 ➔ MoveNet]
+    end
+
+    A --> B
+    B --> C
