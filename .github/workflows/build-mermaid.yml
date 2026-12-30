@@ -1,0 +1,45 @@
+name: Build Mermaid
+
+on:
+  push:
+    paths:
+      - '**/*.mmd'
+      - '**/*.mermaid'
+      - '!**/notes/**'
+  pull_request:
+    paths:
+      - '**/*.mmd'
+      - '**/*.mermaid'
+      - '!**/notes/**'
+  workflow_dispatch:
+
+env:
+  MMD_SOURCE_DIR: ${{ vars.MMD_SOURCE_DIR || '.' }}
+  MMD_PDF_OUTPUT_DIR: ${{ vars.MMD_PDF_OUTPUT_DIR || './dist/mermaid-pdfs' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup mermaid-cli
+        uses: AnimMouse/setup-mermaid-cli@v1
+
+      - name: Compile Mermaid files
+        run: |
+          mkdir -p "$MMD_PDF_OUTPUT_DIR"
+          find "$MMD_SOURCE_DIR" -type f \( -name "*.mmd" -o -name "*.mermaid" \) ! -path "*/notes/*" | while read -r file; do
+            rel_path=$(realpath --relative-to="$MMD_SOURCE_DIR" "$file")
+            out_file="$MMD_PDF_OUTPUT_DIR/${rel_path%.*}.pdf"
+            mkdir -p "$(dirname "$out_file")"
+            mmdc -i "$file" -o "$out_file" -f
+          done
+
+      - name: Upload PDF Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: mermaid-pdf-artifacts
+          path: ${{ env.MMD_PDF_OUTPUT_DIR }}
