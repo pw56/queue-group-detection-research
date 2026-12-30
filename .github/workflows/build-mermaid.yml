@@ -5,28 +5,41 @@ on:
     paths:
       - '**/*.mmd'
       - '**/*.mermaid'
+      - '**/*.css'
       - '!**/notes/**'
+      - '!**/src/**'
   pull_request:
     paths:
       - '**/*.mmd'
       - '**/*.mermaid'
+      - '**/*.css'
       - '!**/notes/**'
+      - '!**/src/**'
   workflow_dispatch:
 
 env:
   MMD_SOURCE_DIR: ${{ vars.MMD_SOURCE_DIR || '.' }}
   MMD_PDF_OUTPUT_DIR: ${{ vars.MMD_PDF_OUTPUT_DIR || './dist/mermaid-pdfs' }}
+  MMD_CUSTOM_STYLE_FILE: ${{ vars.MMD_CUSTOM_STYLE_FILE || '' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Install Japanese fonts
+        uses: awalsh128/cache-apt-pkgs-action@v2
+        with:
+          packages: fonts-noto-cjk
+          version: 1.0
+
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Setup mermaid-cli
         uses: AnimMouse/setup-mermaid-cli@v1
+        with:
+          version: 11.4.2 # 12.x系でパッチエラーが出るためバージョンを固定
 
       - name: Compile Mermaid files
         run: |
@@ -35,7 +48,12 @@ jobs:
             rel_path=$(realpath --relative-to="$MMD_SOURCE_DIR" "$file")
             out_file="$MMD_PDF_OUTPUT_DIR/${rel_path%.*}.pdf"
             mkdir -p "$(dirname "$out_file")"
-            mmdc -i "$file" -o "$out_file" -f
+            
+            if [ -n "$MMD_CUSTOM_STYLE_FILE" ] && [ -f "$MMD_CUSTOM_STYLE_FILE" ]; then
+              mmdc -i "$file" -o "$out_file" -f -w 1920 -H 1080 -C "$MMD_CUSTOM_STYLE_FILE"
+            else
+              mmdc -i "$file" -o "$out_file" -f -w 1920 -H 1080
+            fi
           done
 
       - name: Upload PDF Artifacts

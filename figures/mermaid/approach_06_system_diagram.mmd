@@ -1,0 +1,19 @@
+%%{init: {'flowchart': {'defaultRenderer': 'elk', 'useMaxWidth': false}}}%%
+flowchart LR
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    subgraph MainThread [メインスレッド]
+        A[ROI空間制限] --> B[一次物体検出]
+        B --> C[画像切り出し]
+        G[元画像座標系への逆変換] --> H[グループ判定]
+    end
+
+    subgraph WorkerPool [Worker Pool: 4並列]
+        D[最小入力サイズ保証 256x256px<br>固定キャンバスで自動拡大]:::added
+        E[姿勢推定 MoveNet & 顔検出]
+        F[拡大比率に基づく座標逆算・正規化]:::added
+        D --> E --> F
+    end
+
+    C -->|Transferable Objects| D
+    F --> G

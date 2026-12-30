@@ -10,6 +10,15 @@
     \item \textbf{テクスチャキャッシュの即時解放}：入力画像の内容およびサイズが毎フレーム変動することに伴う不必要なキャッシュの蓄積を抑制するため、\texttt{WEBGL\_DELETE\_TEXTURE\_THRESHOLD} を \texttt{0} に設定し、使い捨てテクスチャの即時破棄を強制した。
 \end{itemize}
 
+本アプローチにおける処理パイプラインの全体像を図\ref{fig:approach08_arch}に示す。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/out/approach_08_system_diagram.pdf}
+  \caption{アプローチ08のシステム構成図}
+  \label{fig:approach08_arch}
+\end{figure}
+
 \subsection{実験結果およびアプローチ07との比較・課題}
 
 \subsubsection{実験結果}

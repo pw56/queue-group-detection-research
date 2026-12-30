@@ -4,6 +4,14 @@
 アプローチ04で確認された「広角・俯瞰画像における姿勢推定モデルの適用限界（解像度不足による精度低下）」を解決するため、アプローチ05では検出漏れの削減を目的とし一次検出として信頼度閾値を低く（$0.05$）設定した物体検出を行い、その切り出し領域（ROI）に対して姿勢推定を適用するハイブリッド検出パイプラインを導入した。
 本アプローチでは姿勢推定モデルにMoveNet（Lightning）、顔検出モデルに MediaPipe Face Detector を用いた。
 処理の効率化とエッジ環境（Webブラウザ）におけるレスポンス向上を図るため、以下の構成および並行・メモリ最適化を実装した。
+本アプローチにおける処理パイプラインの全体像を図\ref{fig:approach05_arch}に示す。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/out/approach_05_system_diagram.pdf}
+  \caption{アプローチ05のシステム構成図}
+  \label{fig:approach05_arch}
+\end{figure}
 
 \begin{itemize}
     \item \textbf{切り出しと所有権移転}：画像の切り出しは、固定サイズの非表示キャンバスおよび \texttt{createImageBitmap} を用いてバウンディングボックスの範囲を指定して実行し、Worker 間では転送（Transferable Objects）による所有権移転を活用してスレッド間のデータコピーやメモリアロケーションを削減した。

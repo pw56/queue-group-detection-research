@@ -1,0 +1,25 @@
+%%{init: {'flowchart': {'defaultRenderer': 'elk', 'useMaxWidth': false}}}%%
+flowchart LR
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    subgraph MainThread [メインスレッド]
+        A[ROI空間制限 ➔ 一次検出 ➔ 画像切り出し]
+        C[座標逆変換 ➔ BBox再定義 ➔ IoU排除 ➔ 縦方向結合]
+        
+        subgraph GroupPipeline [新規グループ判定パイプライン]
+            D[MoveNet再適用<br>身体向きベクトル算出]:::added
+            E[列線推定アルゴリズム<br>Xソート ➔ 幅フィルタリング ➔ PCA]:::added
+            F[射影座標算出 & 閾値判定]:::added
+            G[Union-Find による横並びグループ統合]:::added
+            D --> E --> F --> G
+        end
+        
+        C --> D
+    end
+
+    subgraph WorkerPool [Worker Pool]
+        B[サイズ保証 ➔ 姿勢推定 ➔ 座標正規化]
+    end
+
+    A -->|Transferable Objects| B
+    B --> C

@@ -19,6 +19,15 @@
     照明・影の影響を低減するため、色空間はRGBではなくHSVを使用し、彩度（S）の変動に連動して色相（H）と明度（V）の比較重みを動的に変更する判定ロジックを適用した。
 \end{itemize}
 
+本アプローチにおける処理パイプラインの全体像を図\ref{fig:approach12_arch}に示す。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/out/approach_12_system_diagram.pdf}
+  \caption{アプローチ12のシステム構成図}
+  \label{fig:approach12_arch}
+\end{figure}
+
 \subsubsection{待機列人物トラッキングおよびフィルタリングアルゴリズム}
 連続するフレーム画像間において検出された人物群に対し、カルマンフィルタによる位置予測およびHSV色空間での特徴量比較を組み合わせて人物の追跡を行い、待機列に一定時間留まっている人物のみを抽出・判定する。
 

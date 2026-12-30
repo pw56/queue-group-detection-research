@@ -1,0 +1,20 @@
+%%{init: {'flowchart': {'defaultRenderer': 'elk', 'useMaxWidth': false}}}%%
+flowchart LR
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    A[カメラ映像入力] --> B[ROI空間制限処理]
+    
+    subgraph MainThread [メインスレッド]
+        B --> C[一次物体検出<br>低閾値 0.05]:::added
+        C --> D[固定キャンバスで画像切り出し<br>Promise.all 一括生成]:::added
+        H[元画像座標系への逆変換・復元]:::added
+        I[グループ判定]
+    end
+
+    subgraph WorkerPool [Worker Pool: 4並列]
+        E[姿勢推定 MoveNet<br>& 顔検出 Face Detector]:::added
+    end
+
+    D -->|Transferable Objects<br>所有権移転| E
+    E -->|処理結果返却| H
+    H --> I

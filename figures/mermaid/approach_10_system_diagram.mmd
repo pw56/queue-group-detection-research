@@ -1,0 +1,21 @@
+%%{init: {'flowchart': {'defaultRenderer': 'elk', 'useMaxWidth': false}}}%%
+flowchart LR
+    classDef added fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000;
+
+    subgraph MainThread [メインスレッド]
+        A[カメラ映像入力 ➔ ROI空間制限]
+        F[座標逆変換 ➔ BBox再定義 ➔ IoU排除 ➔ 縦方向結合]
+        G[グループ判定パイプライン<br>向きベクトル ➔ 列線PCA ➔ Union-Find]
+        F --> G
+    end
+
+    subgraph WorkerPool [Worker Pool: ONNX Runtime Web 導入]
+        B[一次物体検出<br>YOLOv12 Nano]:::added
+        C[画像切り出し & サイズ保証]:::added
+        D[姿勢推定 MoveNet]
+        E[座標正規化]
+        B --> C --> D --> E
+    end
+
+    A -->|画像データ転送| B
+    E --> F
