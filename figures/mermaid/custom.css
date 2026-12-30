@@ -1,5 +1,0 @@
-#container > svg {
-  max-height: 500px !important;
-  width: 100% !important; /* 親要素（ビューポート）の幅いっぱいに広げ、相対的に押しつぶす方法 */
-  max-width: none !important;
-}
