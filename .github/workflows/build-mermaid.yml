@@ -50,9 +50,9 @@ jobs:
             mkdir -p "$(dirname "$out_file")"
             
             if [ -n "$MMD_CUSTOM_STYLE_FILE" ] && [ -f "$MMD_CUSTOM_STYLE_FILE" ]; then
-              mmdc -i "$file" -o "$out_file" -f -C "$MMD_CUSTOM_STYLE_FILE"
+              mmdc -i "$file" -o "$out_file" -f -w 1920 -H 1080 -C "$MMD_CUSTOM_STYLE_FILE"
             else
-              mmdc -i "$file" -o "$out_file" -f
+              mmdc -i "$file" -o "$out_file" -f -w 1920 -H 1080
             fi
           done
 
