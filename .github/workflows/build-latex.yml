@@ -9,8 +9,16 @@ on:
       - '**/*.png'
       - '**/*.pdf'
       - '**/*.eps'
-      - '!**/notes'
+      - '!**/notes/**'
   pull_request:
+    paths:
+      - '**/*.tex'
+      - '**/*.bib'
+      - '**/.latexmkrc'
+      - '**/*.png'
+      - '**/*.pdf'
+      - '**/*.eps'
+      - '!**/notes/**'
   workflow_dispatch:
 
 env:
